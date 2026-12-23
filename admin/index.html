@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Status - dash.afnano.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2dd4bf;--bg:#060f11;--text:#e6e9f0;--card:#0d1a1d;--panel:#122328;--border:rgba(230,233,240,.1);--muted:rgba(230,233,240,.58);--ok:#34d399;--bad:#f87171;--heading:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;background-image:radial-gradient(700px 380px at 90% -10%,rgba(45,212,191,.14),transparent),radial-gradient(600px 300px at 5% 0%,rgba(129,140,248,.12),transparent)}
+h1,h2{font-family:var(--heading);line-height:1.2}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.1rem 3rem}
+.brand{font-family:var(--heading);font-weight:700;display:block;padding:1.1rem 0;font-size:1.05rem}
+.brand em{color:var(--accent);font-style:normal}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:.88rem}
+label{display:flex;flex-direction:column;gap:.35rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+input{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.6rem .8rem;font:inherit;width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:.55rem 1.1rem;cursor:pointer;border:none;color:#032420;background:linear-gradient(135deg,var(--accent),#34d399);transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn.danger{background:transparent;border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
+.btn.small{padding:.3rem .7rem;font-size:.8rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.stack{display:grid;gap:.8rem}
+.err{color:var(--bad);font-size:.88rem;min-height:1.2em}
+.login{max-width:380px;margin:12vh auto 0}
+.summary{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem;border-radius:16px;border:1px solid var(--border);background:var(--card);margin-bottom:1rem}
+.summary .dot{width:14px;height:14px;border-radius:50%;background:var(--ok);box-shadow:0 0 16px var(--ok)}
+.summary.bad .dot{background:var(--bad);box-shadow:0 0 16px var(--bad)}
+.summary h2{font-size:1.05rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:1fr}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.target{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:.85rem 1rem;display:grid;gap:.45rem}
+.target .head{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+.target .name{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.dot.unknown{background:var(--muted)}
+.target .url{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metrics{display:flex;gap:1rem;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.metrics b{color:var(--text);font-weight:600}
+.bars{display:flex;gap:3px;height:22px;align-items:flex-end}
+.bars i{flex:1;min-width:4px;height:100%;border-radius:3px;background:var(--ok);opacity:.85}
+.bars i.bad{background:var(--bad)}
+.bars i.none{background:color-mix(in srgb,var(--text) 10%,transparent)}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--border);padding:.55rem 1rem;border-radius:999px;font-size:.83rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="https://afnano.com">dash<em>.afnano.com</em></a>
+
+  <div id="login" class="card login hidden">
+    <h1 style="font-size:1.2rem;margin-bottom:.3rem">Password required</h1>
+    <p class="muted" style="margin-bottom:1rem">Status dashboard is private.</p>
+    <form id="loginForm" class="stack">
+      <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+      <p class="err" id="loginErr"></p>
+      <button class="btn" type="submit">Unlock</button>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="summary" id="summary">
+      <span class="dot"></span>
+      <h2 id="summaryText">Checking...</h2>
+      <span class="muted" id="summaryMeta" style="margin-left:auto"></span>
+    </div>
+
+    <div class="row" style="margin-bottom:1rem">
+      <button class="btn" id="checkNow">Check now</button>
+      <button class="btn ghost" id="refresh">Refresh</button>
+      <button class="btn ghost" id="logoutBtn" style="margin-left:auto">Log out</button>
+    </div>
+
+    <div class="grid" id="targets"></div>
+
+    <div class="card" style="margin-top:1rem">
+      <h2 style="font-size:.95rem;margin-bottom:.6rem">Add a site to monitor</h2>
+      <form id="addForm" class="row">
+        <input type="url" id="addUrl" placeholder="https://sub.example.com" style="flex:2;min-width:200px" required>
+        <input type="text" id="addLabel" placeholder="label (optional)" style="flex:1;min-width:140px">
+        <button class="btn" type="submit">Add</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const state = { csrf: null, data: null };
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers);
+  if (opts.body) headers["Content-Type"] = "application/json";
+  if (state.csrf) headers["X-CSRF-Token"] = state.csrf;
+  const res = await fetch(path, Object.assign({}, opts, { headers, credentials: "same-origin" }));
+  if (res.status === 401) location.reload();
+  return res;
+}
+
+async function init() {
+  const s = await (await fetch("/api/session")).json();
+  if (!s.authed) { $("#login").classList.remove("hidden"); return; }
+  state.csrf = s.csrf;
+  $("#app").classList.remove("hidden");
+  loadStatus();
+  setInterval(loadStatus, 60000);
+}
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password: $("#password").value })
+  });
+  if (res.ok) location.reload();
+  else {
+    const j = await res.json().catch(() => ({}));
+    $("#loginErr").textContent = res.status === 429 ? "Locked out - wait 15 minutes." : (j.error || "Wrong password");
+  }
+});
+
+$("#logoutBtn").addEventListener("click", async () => { await api("/api/logout", { method: "POST" }); location.reload(); });
+$("#refresh").addEventListener("click", loadStatus);
+$("#checkNow").addEventListener("click", async (e) => {
+  e.target.disabled = true;
+  e.target.textContent = "Checking...";
+  await api("/api/check-now", { method: "POST" });
+  await loadStatus();
+  e.target.disabled = false;
+  e.target.textContent = "Check now";
+  toast("Checks complete");
+});
+
+$("#addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await api("/api/targets", { method: "POST", body: JSON.stringify({ url: $("#addUrl").value, label: $("#addLabel").value }) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) return toast(j.error || "Failed");
+  $("#addUrl").value = "";
+  $("#addLabel").value = "";
+  toast("Added");
+  loadStatus();
+});
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function timeAgo(ts) {
+  if (!ts) return "never";
+  const s = Math.round((Date.now() - ts) / 1000);
+  if (s < 90) return s + "s ago";
+  if (s < 5400) return Math.round(s / 60) + "m ago";
+  if (s < 172800) return Math.round(s / 3600) + "h ago";
+  return Math.round(s / 86400) + "d ago";
+}
+
+async function loadStatus() {
+  const res = await api("/api/status");
+  const data = await res.json();
+  state.data = data;
+  const down = data.targets.filter((t) => t.last && !t.last.ok);
+  const unknown = data.targets.filter((t) => !t.last);
+  const sum = $("#summary");
+  sum.classList.toggle("bad", down.length > 0);
+  $("#summaryText").textContent = down.length
+    ? down.length + " site" + (down.length > 1 ? "s" : "") + " down"
+    : unknown.length === data.targets.length ? "No checks yet"
+    : "All systems operational";
+  $("#summaryMeta").textContent = "updated " + new Date(data.checkedAt).toLocaleTimeString();
+
+  $("#targets").innerHTML = data.targets.map((t) => {
+    const dotCls = !t.last ? "unknown" : t.last.ok ? "ok" : "bad";
+    const bars = t.history.length
+      ? t.history.map((h) => '<i class="' + (h.ok ? "" : "bad") + '" title="' + new Date(h.ts).toLocaleString() + " - " + h.ms + 'ms"></i>').join("")
+      : '<i class="none"></i>';
+    return '<div class="target">' +
+      '<div class="head"><span class="name"><span class="dot ' + dotCls + '"></span>' + esc(t.label) + '</span>' +
+      '<button class="btn danger small" data-del="' + esc(t.url) + '">✕</button></div>' +
+      '<div class="url">' + esc(t.url) + '</div>' +
+      '<div class="metrics">' +
+        '<span>24h <b>' + (t.uptime24 === null ? "-" : t.uptime24 + "%") + '</b></span>' +
+        '<span>7d <b>' + (t.uptime7d === null ? "-" : t.uptime7d + "%") + '</b></span>' +
+        '<span>avg <b>' + (t.avgMs === null ? "-" : t.avgMs + "ms") + '</b></span>' +
+        '<span>last <b>' + timeAgo(t.last && t.last.ts) + '</b></span>' +
+      '</div>' +
+      '<div class="bars">' + bars + '</div>' +
+    '</div>';
+  }).join("");
+
+  document.querySelectorAll("[data-del]").forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm("Stop monitoring " + b.dataset.del + "?")) return;
+      await api("/api/targets?url=" + encodeURIComponent(b.dataset.del), { method: "DELETE" });
+      toast("Removed");
+      loadStatus();
+    };
+  });
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afnotop-dash",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "dash.afnano.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dash",
+      "database_id": "3c741352-12c2-4239-a793-c30d4d06074d"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  }
+}
